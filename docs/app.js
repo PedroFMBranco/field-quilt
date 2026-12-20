@@ -2,7 +2,7 @@ import { fieldsInSquare } from './fields.js'
 import { degree } from './utm.js'
 import { CITIES } from './cities.js'
 import { findPlaces, readPosition } from './places.js'
-import { prepare, mapPose, sheetPose, queue, between, lengthOf, FLIGHT } from './shapes.js'
+import { prepare, mapPose, sheetPose, queue, between, lengthOf, FLIGHT, HOMEWARD } from './shapes.js'
 import { glDrawing, flatDrawing } from './draw.js'
 import { poster, about, ha } from './poster.js'
 
@@ -26,24 +26,24 @@ function size() {
   const w = Math.round(W * d), h = Math.round(H * d); if (screen.width !== w || screen.height !== h) { screen.width = w; screen.height = h }
 }
 const rest = () => { if (town?.n) { pen.fly(pose, pose, new Float32Array(town.n)); paint() } else pen.clear() }
-const paint = () => pen.draw(W, H, flight ? (performance.now() - flight.start) / 1000 : 0, FLIGHT, { hot })
+const paint = () => pen.draw(W, H, flight ? (performance.now() - flight.start) / 1000 : 0, flight?.f ?? FLIGHT, { hot })
 function frame() {
   if (!flight) return
-  const t = (performance.now() - flight.start) / 1000
-  if (t >= lengthOf(FLIGHT)) { const { to, done } = flight; flight = null; pose = to; rest(); counted(town.n); done?.(); needMap(); return }
-  paint(); if (view === 'rows') counted(Math.round((town.n - 1) * Math.max(0, Math.min(1, (t - FLIGHT.time * 0.9) / FLIGHT.stagger)) ** (1 / FLIGHT.curve)) + (t > FLIGHT.time * 0.9 ? 1 : 0))
+  const t = (performance.now() - flight.start) / 1000, f = flight.f
+  if (t >= lengthOf(f)) { const { to, done } = flight; flight = null; pose = to; rest(); counted(town.n); done?.(); needMap(); return }
+  paint(); if (view === 'rows') counted(Math.round((town.n - 1) * Math.max(0, Math.min(1, (t - f.time * 0.9) / f.stagger)) ** (1 / f.curve)) + (t > f.time * 0.9 ? 1 : 0))
   requestAnimationFrame(frame)
 }
 // Everything flies from wherever it is now.
-function fly(to, done) {
-  const from = flight ? between(flight.from, flight.to, flight.wait, (performance.now() - flight.start) / 1000, FLIGHT) : pose, moving = !!flight, wait = queue(town, sort)
+function fly(to, done, f = FLIGHT) {
+  const from = flight ? between(flight.from, flight.to, flight.wait, (performance.now() - flight.start) / 1000, flight.f) : pose, moving = !!flight, wait = queue(town, sort)
   touch(-1)
   if (still.matches) { flight = null; pose = to; rest(); counted(town.n); needMap(); return done?.() }
-  pen.fly(from, to, wait); flight = { from, to, wait, done, start: performance.now() }; if (!moving) requestAnimationFrame(frame)
+  pen.fly(from, to, wait); flight = { from, to, wait, done, f, start: performance.now() }; if (!moving) requestAnimationFrame(frame)
 }
 function show(next) { view = next; stage.dataset.view = next; document.querySelector(`[name=view][value=${next}]`).checked = true; $('again').hidden = next !== 'rows'; if (next === 'rows') $('tidy').hidden = true; label() }
 function toRows() { clearTimeout(soon); if (!town?.n) return; if (wandered) back(); show('rows'); screen.classList.remove('gone'); fly(away()) }
-function toMap() { clearTimeout(soon); if (!town?.n) return show('map'); back(); clearTimeout(soon); $('tidy').hidden = true; fly(home(), () => {}); soon = setTimeout(() => { show('map'); if (mapless) note('The map did not load. Search for a town instead.', { low: true }) }, still.matches ? 0 : (lengthOf(FLIGHT) - 1.2) * 1000); document.querySelector('[name=view][value=map]').checked = true; needMap() }
+function toMap() { clearTimeout(soon); if (!town?.n) return show('map'); back(); clearTimeout(soon); $('tidy').hidden = true; fly(home(), () => {}, HOMEWARD); soon = setTimeout(() => { show('map'); if (mapless) note('The map did not load. Search for a town instead.', { low: true }) }, still.matches ? 0 : Math.max(0, lengthOf(HOMEWARD) - 0.6) * 1000); document.querySelector('[name=view][value=map]').checked = true; needMap() }
 pen.restored = () => { if (!flight) rest() }
 
 /* ---------- opening a place ---------- */

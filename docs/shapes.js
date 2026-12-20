@@ -87,6 +87,7 @@ export function sheetPose(town, sort, box) {
 export function queue(town, sort) { const q = new Float32Array(town.n); order(town, sort).forEach((b, i) => { q[b] = i / Math.max(1, town.n - 1) }); return q }
 
 export const FLIGHT = { stagger: 3.2, time: 1.6, lift: 0.35, curve: 0.85 }
+export const HOMEWARD = { stagger: 0.5, time: 0.8, lift: 0.15, curve: 0.85 } // the quicker flight back to the map
 export const lengthOf = (f) => f.stagger + f.time
 /** Where everything is t seconds into a flight. The same sums run on the graphics card in draw.js. */
 export function between(from, to, wait, t, f, out = new Float32Array(from.length)) {
