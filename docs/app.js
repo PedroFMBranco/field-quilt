@@ -14,7 +14,7 @@ const screen = $('town')
 
 // place: { lat, lon, name, id }. pose is where every building is when nothing moves.
 const KM = 5
-let got = null, place = null, town = null, pose = null, flight = null, sort = 'size', view = 'map', job = null, soon = 0, hot = -1, W = 0, H = 0
+let first = !location.hash.slice(1), got = null, place = null, town = null, pose = null, flight = null, sort = 'size', view = 'map', job = null, soon = 0, hot = -1, W = 0, H = 0
 
 /* ---------- drawing ---------- */
 const side = () => Math.min(W - 32, H - 172) // the square on the map, in pixels
@@ -42,7 +42,8 @@ function fly(to, done, f = FLIGHT) {
   pen.fly(from, to, wait); flight = { from, to, wait, done, f, start: performance.now() }; if (!moving) requestAnimationFrame(frame)
 }
 function show(next) { view = next; stage.dataset.view = next; document.querySelector(`[name=view][value=${next}]`).checked = true; $('again').hidden = next !== 'rows'; if (next === 'rows') $('tidy').hidden = true; label() }
-function toRows() { clearTimeout(soon); if (!town?.n) return; if (wandered) back(); show('rows'); screen.classList.remove('gone'); fly(away()) }
+const invite = (on) => document.querySelector('#view label:has([value=rows])').classList.toggle('cta', on)
+function toRows() { clearTimeout(soon); invite(false); if (!town?.n) return; if (wandered) back(); show('rows'); screen.classList.remove('gone'); fly(away()) }
 function toMap() { clearTimeout(soon); if (!town?.n) return show('map'); back(); clearTimeout(soon); $('tidy').hidden = true; fly(home(), () => {}, HOMEWARD); soon = setTimeout(() => { show('map'); if (mapless) note('The map did not load. Search for a town instead.', { low: true }) }, still.matches ? 0 : Math.max(0, lengthOf(HOMEWARD) - 0.6) * 1000); document.querySelector('[name=view][value=map]').checked = true; needMap() }
 pen.restored = () => { if (!flight) rest() }
 
@@ -76,7 +77,7 @@ async function read(p, signal) {
   return { list: r.fields.map((f) => ({ kind: '', name: '', from: '', shape: f.shape })), info: r }
 }
 async function open(next) {
-  job?.abort(); clearTimeout(soon); const me = (job = new AbortController()), late = setTimeout(() => me.abort('late'), 45000)
+  job?.abort(); clearTimeout(soon); invite(false); const stay = first; first = false; const me = (job = new AbortController()), late = setTimeout(() => me.abort('late'), 45000)
   place = { ...next, km: next.km ?? KM, lat: +next.lat.toFixed(4), lon: +next.lon.toFixed(4) }; if (!place.name) { place.name = named(place.lat, place.lon); place.unnamed = true }
   flight = null; town = null; got = null; touch(-1); rest(); show('map'); $('tidy').hidden = true; screen.classList.remove('gone'); facts(); if (!place.id) needMap(); back()
   note('Loading the fields', { busy: true }); hash()
@@ -84,7 +85,7 @@ async function open(next) {
     const read1 = await read(place, me.signal), t = prepare(read1.list, place.km * 500); if (me !== job) return
     got = read1.info; town = t; pen.load(t); facts()
     if (!t.n) { pose = null; return note(got && !got.covered ? 'Fields of The World has no 2025 file for this part of the world. Move the map, or search for another place.' : 'No predicted fields in this square. It may be forest, water, desert or town, or outside what the model covers. Move the map, or search for another place.', { low: true }) }
-    note(); pose = home(); rest(); label(); soon = setTimeout(toRows, still.matches ? 0 : 750)
+    note(); pose = home(); rest(); label(); if (stay) { needMap(); invite(true) } else soon = setTimeout(toRows, still.matches ? 0 : 750)
   } catch (e) {
     if (me !== job) return
     console.warn('The fields did not load.', e); $('count').children[1].textContent = 'Not loaded'
