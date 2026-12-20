@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23171a22'/%3E%3Ccircle cx='11' cy='11' r='6' fill='%23ff6a5a'/%3E%3Cpath fill='%23ffb43c' d='M19 5h8v12h-8z'/%3E%3Cpath fill='%23f2f0c4' d='M5 20h8v7H5zM15 20h6v7h-6z'/%3E%3Cpath fill='%2335d0c4' d='M23 20h4v3h-4zM23 24h4v3h-4z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="vendor/maplibre-gl.css"><link rel="stylesheet" href="style.css">
 </head><body>
-<header><h1>Field quilt</h1><p>Every predicted field in one 5 km square, taken off the map and put in rows. Press <b>Rows</b> to line them up. Works anywhere on Earth: search for a town, or move the map.</p></header>
+<header><h1>Field quilt</h1><p>Every predicted field in one 5 km square, taken off the map and put in rows. Works anywhere on Earth: search for a town, move the map, or pick an example.</p></header>
 <main id="stage" data-view="map">
   <div id="map" aria-label="Map. Move it to put a place inside the square."></div>
   <div id="square" aria-hidden="true"><span>5 km</span></div>
@@ -15,6 +15,7 @@
   <div id="tip" hidden></div>
   <div id="find"><input id="q" type="search" placeholder="Search any town or village" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="hits" aria-label="Find a town, or type a latitude and longitude"><button id="near" type="button" title="Use my location" aria-label="Use my location"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="5"/><path d="M10 1.500v3.500M10 15v3.500M1.500 10H5M15 10h3.500"/></svg></button><ul id="hits" role="listbox" hidden></ul></div>
   <div id="note" role="status" hidden><p></p><i></i><button type="button" hidden>Try again</button></div>
+  <div id="start" hidden><p><b>Set an area or pick an example</b></p><p>Search for a town, or move the map and press <b>Tidy this square</b>.</p><div id="examples"></div></div>
   <div id="dock">
     <button id="tidy" class="main" type="button" hidden>Tidy this square</button>
     <div id="view" class="seg" role="radiogroup" aria-label="View"><label><input type="radio" name="view" value="map" checked><span>Map</span></label><label><input type="radio" name="view" value="rows"><span>Rows</span></label></div>

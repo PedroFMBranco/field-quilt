@@ -14,7 +14,7 @@ const screen = $('town')
 
 // place: { lat, lon, name, id }. pose is where every building is when nothing moves.
 const KM = 5
-let first = !location.hash.slice(1), got = null, place = null, town = null, pose = null, flight = null, sort = 'size', view = 'map', job = null, soon = 0, hot = -1, W = 0, H = 0
+let got = null, place = null, town = null, pose = null, flight = null, sort = 'size', view = 'map', job = null, soon = 0, hot = -1, W = 0, H = 0
 
 /* ---------- drawing ---------- */
 const side = () => Math.min(W - 32, H - 172) // the square on the map, in pixels
@@ -42,8 +42,7 @@ function fly(to, done, f = FLIGHT) {
   pen.fly(from, to, wait); flight = { from, to, wait, done, f, start: performance.now() }; if (!moving) requestAnimationFrame(frame)
 }
 function show(next) { view = next; stage.dataset.view = next; document.querySelector(`[name=view][value=${next}]`).checked = true; $('again').hidden = next !== 'rows'; if (next === 'rows') $('tidy').hidden = true; label() }
-const invite = (on) => document.querySelector('#view label:has([value=rows])').classList.toggle('cta', on)
-function toRows() { clearTimeout(soon); invite(false); if (!town?.n) return; if (wandered) back(); show('rows'); screen.classList.remove('gone'); fly(away()) }
+function toRows() { clearTimeout(soon); if (!town?.n) return; if (wandered) back(); show('rows'); screen.classList.remove('gone'); fly(away()) }
 function toMap() { clearTimeout(soon); if (!town?.n) return show('map'); back(); clearTimeout(soon); $('tidy').hidden = true; fly(home(), () => {}, HOMEWARD); soon = setTimeout(() => { show('map'); if (mapless) note('The map did not load. Search for a town instead.', { low: true }) }, still.matches ? 0 : Math.max(0, lengthOf(HOMEWARD) - 0.6) * 1000); document.querySelector('[name=view][value=map]').checked = true; needMap() }
 pen.restored = () => { if (!flight) rest() }
 
@@ -77,7 +76,7 @@ async function read(p, signal) {
   return { list: r.fields.map((f) => ({ kind: '', name: '', from: '', shape: f.shape })), info: r }
 }
 async function open(next) {
-  job?.abort(); clearTimeout(soon); invite(false); const stay = first; first = false; const me = (job = new AbortController()), late = setTimeout(() => me.abort('late'), 45000)
+  job?.abort(); clearTimeout(soon); $('start').hidden = true; stage.classList.remove('idle'); const me = (job = new AbortController()), late = setTimeout(() => me.abort('late'), 45000)
   place = { ...next, km: next.km ?? KM, lat: +next.lat.toFixed(4), lon: +next.lon.toFixed(4) }; if (!place.name) { place.name = named(place.lat, place.lon); place.unnamed = true }
   flight = null; town = null; got = null; touch(-1); rest(); show('map'); $('tidy').hidden = true; screen.classList.remove('gone'); facts(); if (!place.id) needMap(); back()
   note('Loading the fields', { busy: true }); hash()
@@ -85,7 +84,7 @@ async function open(next) {
     const read1 = await read(place, me.signal), t = prepare(read1.list, place.km * 500); if (me !== job) return
     got = read1.info; town = t; pen.load(t); facts()
     if (!t.n) { pose = null; return note(got && !got.covered ? 'Fields of The World has no 2025 file for this part of the world. Move the map, or search for another place.' : 'No predicted fields in this square. It may be forest, water, desert or town, or outside what the model covers. Move the map, or search for another place.', { low: true }) }
-    note(); pose = home(); rest(); label(); if (stay) { needMap(); invite(true) } else soon = setTimeout(toRows, still.matches ? 0 : 750)
+    note(); pose = home(); rest(); label(); soon = setTimeout(toRows, still.matches ? 0 : 750)
   } catch (e) {
     if (me !== job) return
     console.warn('The fields did not load.', e); $('count').children[1].textContent = 'Not loaded'
@@ -94,7 +93,7 @@ async function open(next) {
 }
 
 /* ---------- links: #kansas,size or #41.1475,-8.6140,5,size,Porto (latitude, longitude, square size in km, sort, name) ---------- */
-const hash = () => { history.replaceState(null, '', '#' + (place.id ? `${place.id},${sort}` : `${place.lat.toFixed(4)},${place.lon.toFixed(4)},${place.km},${sort},${encodeURIComponent(place.name)}`)); document.title = place.name + ', tidied up' }
+const hash = () => { if (stage.classList.contains('idle')) return; history.replaceState(null, '', '#' + (place.id ? `${place.id},${sort}` : `${place.lat.toFixed(4)},${place.lon.toFixed(4)},${place.km},${sort},${encodeURIComponent(place.name)}`)); document.title = place.name + ', tidied up' }
 function fromLink() {
   const h = location.hash.slice(1).split(','), set = (s) => { if (SORTS[s]) sort = s; document.querySelector(`[name=sort][value=${sort}]`).checked = true; $('means').textContent = SORTS[sort] }
   if (Object.hasOwn(CITIES, h[0])) { set(h[1]); return cityPlace(h[0]) }
@@ -168,7 +167,7 @@ $('near').onclick = () => {
 
 /* ---------- the panel ---------- */
 for (const r of document.getElementsByName('sort')) r.onchange = () => { sort = r.value; $('means').textContent = SORTS[sort]; hash(); if (town?.n) { facts(); toRows() } }
-for (const [id, [name]] of Object.entries(CITIES)) { const b = document.createElement('button'); b.type = 'button'; b.dataset.id = id; b.textContent = name; b.onclick = () => { open(cityPlace(id)); if (innerWidth < 1001) scrollTo({ top: 0, behavior: still.matches ? 'auto' : 'smooth' }) }; $('cities').append(b) }
+for (const [id, [name]] of Object.entries(CITIES)) { const b = document.createElement('button'); b.type = 'button'; b.dataset.id = id; b.textContent = name; b.onclick = () => { open(cityPlace(id)); if (innerWidth < 1001) scrollTo({ top: 0, behavior: still.matches ? 'auto' : 'smooth' }) }; $('cities').append(b); const e = b.cloneNode(true); e.onclick = () => open(cityPlace(id)); $('examples').append(e) }
 $('png').onclick = async () => {
   const b = $('png'); b.disabled = true; b.textContent = 'Drawing'; await new Promise((ok) => setTimeout(ok, 30))
   try { const file = await poster(town, place.name, sort, place.km), a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = `field-quilt-${place.name.normalize('NFD').replace(/[^\w ,-]/g, '').trim().replace(/[ ,]+/g, '-').toLowerCase() || 'place'}-${sort}.png`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); b.textContent = 'Save PNG' } catch (e) { console.warn(e); b.textContent = 'Could not save'; setTimeout(() => (b.textContent = 'Save PNG'), 2500) }
@@ -200,5 +199,14 @@ new ResizeObserver(() => {
   touch(-1); const done = flight?.done; if (flight) { flight = null; counted(town.n) } pose = view === 'rows' ? away() : home(); rest(); done?.()
 }).observe(stage)
 addEventListener('hashchange', () => open(fromLink()))
-open(fromLink())
+// A plain visit loads nothing until the visitor picks an area.
+function idle() {
+  place = { name: '', lat: CITIES.kansas[1], lon: CITIES.kansas[2], km: KM }
+  show('map'); stage.classList.add('idle'); $('start').hidden = false; $('tidy').hidden = false
+  $('name').textContent = 'No area yet'; for (const c of $('count').children) c.textContent = ''
+  $('sizes').textContent = 'Search for a town, move the map and press Tidy this square, or pick an example.'
+  for (const id of ['png', 'link']) $(id).disabled = true
+  needMap()
+}
+location.hash.slice(1) ? open(fromLink()) : idle()
 window.app = { get town() { return town }, get flight() { return flight }, get map() { return map }, pen }
