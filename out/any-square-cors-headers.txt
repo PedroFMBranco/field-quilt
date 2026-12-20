@@ -1,0 +1,70 @@
+## OPTIONS
+HTTP/2 204 
+date: Sun, 20 Dec 2026 00:27:12 GMT
+access-control-allow-origin: *
+access-control-allow-headers: *
+access-control-allow-methods: GET, HEAD, PUT, POST, DELETE, OPTIONS
+access-control-expose-headers: *
+access-control-max-age: 7200
+x-source-trace-id: 336afadf29f69b1d21079a4b84448c04
+server: cloudflare
+cf-ray: a6ca851d3b119b34-MAD
+alt-svc: h3=":443"; ma=86400
+
+## GET range
+HTTP/2 206 
+date: Sun, 20 Dec 2026 00:27:13 GMT
+content-type: binary/octet-stream
+content-length: 100
+content-range: bytes 0-99/501552521
+cf-ray: a6ca851dab6caa8d-MAD
+cf-cache-status: DYNAMIC
+accept-ranges: bytes
+access-control-allow-origin: *
+cache-control: no-cache, no-transform
+etag: "8d74128d8b96ecd91a3fa4735f650f50"
+last-modified: Wed, 25 Nov 2026 05:12:32 GMT
+server: cloudflare
+access-control-allow-headers: *
+access-control-allow-methods: GET, HEAD, PUT, POST, DELETE, OPTIONS
+access-control-expose-headers: *
+access-control-max-age: 7200
+server-timing: total;dur=942, dispatch;dur=942, backend;dur=727
+x-amz-id-2: +5Y90uHIOEY1i/7k7KosV2aMCHD+zfLeguenORwtRr5qHLb8Njz1X8Sti1Jj1t+t9wwU/iDqooo=
+x-amz-meta-sha256: 508935016b5c021facac0c7e7bca91ee072c434e9ccee09fd5d578bdf2fd1cc1
+x-amz-request-id: AAZ52B892YV9HXS7
+x-amz-server-side-encryption: AES256
+x-amz-version-id: NJFm2iQsQtrcnso4U2IK9lqZIkKzN.Iy
+x-request-id: a6ca851dab6caa8d
+x-source-trace-id: 1e8633b9a35778d72855e5298214e880
+speculation-rules: "/cdn-cgi/speculation"
+alt-svc: h3=":443"; ma=86400
+
+## HEAD
+HTTP/2 200 
+date: Sun, 20 Dec 2026 00:27:14 GMT
+content-type: binary/octet-stream
+content-length: 501552521
+cf-ray: a6ca852419931ec4-MAD
+cf-cache-status: DYNAMIC
+accept-ranges: bytes
+access-control-allow-origin: *
+cache-control: no-cache, no-transform
+etag: "8d74128d8b96ecd91a3fa4735f650f50"
+last-modified: Wed, 25 Nov 2026 05:12:32 GMT
+server: cloudflare
+access-control-allow-headers: *
+access-control-allow-methods: GET, HEAD, PUT, POST, DELETE, OPTIONS
+access-control-expose-headers: *
+access-control-max-age: 7200
+server-timing: total;dur=631, dispatch;dur=631, backend;dur=625
+x-amz-id-2: hC7a8JYkRx9DWfplsDx32tr61I9MxqpTAnO8H3zlsZ1SnXtiWRoqQdk1OjWOXM0Uy6MkWebMzuw=
+x-amz-meta-sha256: 508935016b5c021facac0c7e7bca91ee072c434e9ccee09fd5d578bdf2fd1cc1
+x-amz-request-id: PJPR7TY03CK1F21Z
+x-amz-server-side-encryption: AES256
+x-amz-version-id: NJFm2iQsQtrcnso4U2IK9lqZIkKzN.Iy
+x-request-id: a6ca852419931ec4
+x-source-trace-id: 9be897c74b5b1bd22c089427b3c7ad7e
+speculation-rules: "/cdn-cgi/speculation"
+alt-svc: h3=":443"; ma=86400
+

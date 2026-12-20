@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><script type="module">
+import { fieldsInSquare } from '../docs/fields.js'
+const q = new URLSearchParams(location.search); window.RESULT = null
+try { const r = await fieldsInSquare(+q.get('lat'), +q.get('lon'), +q.get('km') || 5); window.RESULT = { n: r.fields.length, mb: +(r.bytes / 1e6).toFixed(2), requests: r.requests, ms: r.ms, zones: r.zones, covered: r.covered, median_m2: r.fields.length ? r.fields.map((f) => f.m2).sort((a, b) => a - b)[r.fields.length >> 1] : 0 } } catch (e) { window.RESULT = { error: String(e) } }
+</script>

@@ -1,0 +1,6 @@
+duckdb
+pyarrow
+shapely
+pyproj
+numpy
+matplotlib

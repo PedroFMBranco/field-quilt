@@ -1,0 +1,6 @@
+{"name":"india","lat":22.45,"lon":88.75,"km":5,"wall_s":11.2,"n":2364,"mb":6.72,"requests":9,"ms":11147,"zones":[45],"covered":true,"median_m2":1912.4999999322463,"errs":[],"when":"2026-12-20T00:29:36.528Z"}
+{"name":"kansas","lat":37.75,"lon":-100.8,"km":5,"wall_s":4.2,"n":169,"mb":12.45,"requests":6,"ms":4134,"zones":[14],"covered":true,"median_m2":46143.74999763182,"errs":[],"when":"2026-12-20T00:29:45.253Z"}
+{"name":"netherlands","lat":52.85,"lon":4.95,"km":5,"wall_s":6,"n":388,"mb":10.03,"requests":5,"ms":6032,"zones":[31],"covered":true,"median_m2":52465.625002876855,"errs":[],"when":"2026-12-20T00:29:51.334Z"}
+{"name":"portugal","lat":41.4,"lon":-8.65,"km":5,"wall_s":4.5,"n":1036,"mb":10.11,"requests":14,"ms":4453,"zones":[29],"covered":true,"median_m2":7571.874999603024,"errs":[],"when":"2026-12-20T00:29:55.830Z"}
+{"name":"india-3km","lat":22.45,"lon":88.75,"km":3,"wall_s":8.7,"n":985,"mb":6.72,"requests":9,"ms":8682,"zones":[45],"covered":true,"median_m2":1996.8749999611173,"errs":[],"when":"2026-12-20T00:30:04.565Z"}
+{"name":"india-2km","lat":22.45,"lon":88.75,"km":2,"wall_s":9.1,"n":457,"mb":6.72,"requests":9,"ms":9128,"zones":[45],"covered":true,"median_m2":2074.999999927968,"errs":[],"when":"2026-12-20T00:30:13.746Z"}

@@ -1,0 +1,5 @@
+  tot += sum(1 for r in rows if transform(fw.transform, wkb.loads(bytes(r[0]))).intersects(sq))
+ukraine-poltava fields touching the square: 41
+kenya-kisii fields touching the square: 0
+normandy fields touching the square: 250
+zone-border-nrw fields touching the square: 1162

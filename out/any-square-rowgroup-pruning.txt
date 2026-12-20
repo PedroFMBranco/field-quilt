@@ -1,0 +1,4 @@
+kansas row groups touched: 2 their compressed MB: 21.8
+netherlands row groups touched: 1 their compressed MB: 7.8
+portugal row groups touched: 6 their compressed MB: 18.0
+india row groups touched: 5 their compressed MB: 9.6
