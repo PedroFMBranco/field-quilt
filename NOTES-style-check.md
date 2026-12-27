@@ -47,7 +47,7 @@ Only in Field quilt (42): `docs/data/india.json`, `docs/data/kansas.json`, `docs
 | The panel has no "Drawn by" list, but has a "predictions, not a survey" note and a line with the megabytes read | The data has one source, and the main risk is that it is a model. The megabytes line was asked for. |
 | Hover text gives the size only | The data has no names or types. |
 | The median in `shapes.js` is the average of the two middle fields | So the page matches `out/measure.json` for an even count. Tidy town takes the upper one. |
-| No Cloudflare Web Analytics | Tidy town loads it on its live host only. Field quilt does not count visits. |
+| Cloudflare Web Analytics | Added 2026-12-27, live host only, the same way as Tidy town. |
 | The map is still OpenFreeMap | Same as Tidy town. It is map data, not code, and the privacy text says so. |
 | The poster credit line names Fields of The World and Tidy town | Licence (CC BY 4.0) and the idea. |
 | No `scripts/cities.mjs` | `scripts/measure.py` makes the example files. |
