@@ -33,9 +33,13 @@
     <p>The idea is Armelle Caron's. In her prints <a href="https://www.armellecaron.fr/works/les-villes-rangees/">Les villes rangées</a>, the blocks of a city are taken off the map and put in rows. This page does it with farm fields, anywhere, after <a href="https://tidy-town.coldlabs.app/">Tidy town</a>, which does it with buildings.</p>
     <p>"Predicted" matters. A computer model drew these outlines from 10 m satellite images, so they are not a survey. Neighbouring fields can be merged into one shape, small plots can be missed, and fields under 900 m² are not published at all. A field that crosses the edge of the square is shown whole. The pictures are from 2025.</p>
     <h3>What leaves your device</h3>
-    <p>The town search runs inside this page. The first two letters fetch a list of names from this site, and the rest of what you type never leaves your browser. To show the map, your browser asks OpenFreeMap for the area on screen. To get the fields, it asks source.coop, where the Fields of The World files are hosted, for small pieces of one large file. Both can see which area you asked for and your IP address. If you use your location, it is rounded to about 100 m before anything is asked for or put in the link. No analytics, no cookies and no storage.</p>
+    <p>The town search runs inside this page. The first two letters fetch a list of names from this site, and the rest of what you type never leaves your browser. To show the map, your browser asks OpenFreeMap for the area on screen. To get the fields, it asks source.coop, where the Fields of The World files are hosted, for small pieces of one large file. Both can see which area you asked for and your IP address. If you use your location, it is rounded to about 100 m before anything is asked for or put in the link. Cloudflare Web Analytics counts visits. It gets your IP address, the kind of browser and how fast the page loaded, but not the place you picked. No cookies and no storage.</p>
     <p id="credit">Fields: <a href="https://fieldsofthe.world/">Fields of The World</a>, 2nd edition, 2025 predictions (CC BY 4.0), made from Copernicus Sentinel-2 images. Map: OpenFreeMap © OpenMapTiles, data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Town names: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0).</p></section>
 </aside>
 <noscript>This page needs JavaScript.</noscript>
 <script type="module" src="app.js"></script>
+<script>
+// Cloudflare Web Analytics, no cookies. Only on the live site, so local testing isn't counted.
+if (location.hostname === 'field-quilt.coldlabs.app') { const s = document.createElement('script'); s.type = 'module'; s.src = 'https://static.cloudflareinsights.com/beacon.min.js'; s.setAttribute('data-cf-beacon', '{"token": "eb4e1879555248728ea7fcb3b97da461"}'); document.head.append(s); }
+</script>
 </body></html>

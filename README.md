@@ -92,7 +92,7 @@ The Python scripts need `scripts/requirements.txt` in a venv. Playwright is only
 
 ## Privacy
 
-The town search runs inside the page: the first two letters fetch a list of names from this site, and the rest never leaves your browser. Your browser asks OpenFreeMap for the map, and source.coop for the fields, so both can see the area and your IP address. A location from your device is rounded to about 100 m first. The page has no analytics, no cookies and no storage. (Tidy town counts visits on its live site. This page does not.)
+The town search runs inside the page: the first two letters fetch a list of names from this site, and the rest never leaves your browser. Your browser asks OpenFreeMap for the map, and source.coop for the fields, so both can see the area and your IP address. A location from your device is rounded to about 100 m first. On the live site, Cloudflare Web Analytics counts visits. It gets your IP address, the kind of browser and how fast the page loaded, but not the place you picked. No cookies and no storage.
 
 ## Credit and licences
 
